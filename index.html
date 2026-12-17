@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Nail Club | Salão de Beleza & Nail Designer na Vila Mariana</title>
+  <meta name="description" content="Sweet Nail Club na Vila Mariana, SP. Manicure, pedicure, esmaltação em gel, alongamento, banho de gel, sobrancelhas e cortes de cabelo com atendimento acolhedor e nota 4,6 no Google." />
+
+  <!-- Google Fonts: Cormorant Garamond (editorial/delicada) + Plus Jakarta Sans (limpa/moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#C8283C',
+              dark: '#A61C2E',
+              light: '#FDECEE',
+              soft: '#FFF8F8',
+              pearl: '#FDF4F4',
+              border: '#F3D5D9',
+            },
+            ink: {
+              DEFAULT: '#2B2123',
+              muted: '#5E4E50',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Estilização do Carrossel Infinito Contínuo (Marquee) */
+    .marquee-wrapper {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      /* Máscara suave nas laterais para transição elegante */
+      mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marquee-scroll 95s linear infinite;
+      will-change: transform;
+    }
+
+    /* Pausa ao passar o mouse em cima */
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(calc(-50% - 0.75rem));
+      }
+    }
+
+    /* Sombra delicada e transição de cards */
+    .soft-shadow {
+      box-shadow: 0 12px 32px -12px rgba(200, 40, 60, 0.10), 0 4px 12px -4px rgba(43, 33, 35, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-brand-light selection:text-brand-dark">
+
+  <!-- ================= HEADER FIXO ================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-border/60 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#inicio" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-full bg-brand-light border border-brand-border flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-colors">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand leading-none">
+              Sweet Nail <span class="text-ink font-medium italic">Club</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-ink-muted mt-0.5">Vila Mariana • SP</span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-muted">
+          <a href="#sobre" class="hover:text-brand transition-colors">Sobre</a>
+          <a href="#servicos" class="hover:text-brand transition-colors">Serviços</a>
+          <a href="#diferenciais" class="hover:text-brand transition-colors">Diferenciais</a>
+          <a href="#depoimentos" class="hover:text-brand transition-colors">Depoimentos</a>
+          <a href="#localizacao" class="hover:text-brand transition-colors">Localização</a>
+        </nav>
+
+        <!-- Botão CTA Desktop + Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://wa.me/5511984011943?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Sweet%20Nail%20Club."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all"
+          >
+            <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            <span>Agendar</span>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            aria-label="Abrir menu"
+            class="md:hidden p-2.5 rounded-xl text-ink hover:bg-brand-light hover:text-brand transition-colors"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-brand-border/60 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#sobre" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-brand-soft hover:text-brand">Sobre</a>
+      <a href="#servicos" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-brand-soft hover:text-brand">Serviços</a>
+      <a href="#diferenciais" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-brand-soft hover:text-brand">Diferenciais</a>
+      <a href="#depoimentos" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-brand-soft hover:text-brand">Depoimentos</a>
+      <a href="#localizacao" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-brand-soft hover:text-brand">Localização</a>
+      <div class="pt-2">
+        <a
+          href="https://wa.me/5511984011943?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Sweet%20Nail%20Club."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 w-full bg-brand text-white text-sm font-semibold px-5 py-3 rounded-full"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Agendar pelo WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-brand-soft via-white to-white pt-14 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Detalhe decorativo suave em vermelho/branco -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-light/70 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-brand-pearl blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Coluna de Texto -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-light border border-brand-border text-brand text-xs sm:text-sm font-semibold mb-6">
+            <span class="text-brand">★</span>
+            <span>4,6 no Google · 228 avaliações</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-[1.1] tracking-tight mb-6">
+            Beleza delicada, acabamento
+            <span class="text-brand italic">impecável</span>
+            e acolhimento verdadeiro.
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Seu espaço na Vila Mariana para manicure, pedicure, esmaltação em gel, alongamento, banho de gel, design de sobrancelhas e cortes de cabelo com o cuidado e o carinho que você merece.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a
+              href="https://wa.me/5511984011943?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Sweet%20Nail%20Club."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand hover:bg-brand-dark text-white font-semibold px-8 py-4 rounded-full shadow-lg shadow-brand/20 hover:shadow-xl hover:shadow-brand/25 transition-all"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Agendar pelo WhatsApp</span>
+            </a>
+
+            <a
+              href="#servicos"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-soft text-brand border border-brand-border font-semibold px-8 py-4 rounded-full transition-colors"
+            >
+              <span>Ver Serviços</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card Visual de Destaque -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white rounded-3xl border border-brand-border p-7 sm:p-8 soft-shadow">
+            <div class="flex items-center justify-between border-b border-brand-border/60 pb-5 mb-6">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-brand font-semibold">Bem-vinda ao nosso club</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Cuidado em cada detalhe</h2>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-light flex items-center justify-center text-brand shrink-0">
+                <i data-lucide="heart" class="w-6 h-6"></i>
+              </div>
+            </div>
+
+            <ul class="space-y-4 mb-7">
+              <li class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-brand-soft border border-brand-border flex items-center justify-center text-brand shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-ink">Ambiente acolhedor e familiar</p>
+                  <p class="text-xs text-ink-muted mt-0.5">Espaço relaxante, animado e feito para você sair renovada.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-brand-soft border border-brand-border flex items-center justify-center text-brand shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-ink">Equipe dedicada e prestativa</p>
+                  <p class="text-xs text-ink-muted mt-0.5">Profissionais elogiadas pela paciência, capricho e simpatia.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-brand-soft border border-brand-border flex items-center justify-center text-brand shrink-0 mt-0.5">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-ink">Horários de Atendimento</p>
+                  <p class="text-xs text-ink-muted mt-0.5">Terça a Sexta: 09:00–18:00 • Sábado: 09:00–17:00</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="bg-brand-soft rounded-2xl p-4 border border-brand-border/70 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-brand"></i>
+                <span class="text-xs font-medium text-ink">R. Santa Cruz, 226 • Vila Mariana</span>
+              </div>
+              <a href="#localizacao" class="text-xs font-semibold text-brand hover:text-brand-dark underline underline-offset-4">
+                Mapa
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOBRE NÓS ================= -->
+  <section id="sobre" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Texto Sobre -->
+        <div class="lg:col-span-7">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Sobre a Sweet Nail Club</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight mb-6">
+            Um espaço feito por empreendedoras para celebrar o seu bem-estar
+          </h2>
+          <p class="text-ink-muted leading-relaxed mb-4">
+            Localizada no coração da Vila Mariana, a <strong class="text-ink">Sweet Nail Club</strong> nasceu com o propósito de oferecer mais do que serviços de beleza: criamos um ambiente acolhedor, familiar, relaxante e animado, onde cada cliente é recebida com carinho e atenção genuína.
+          </p>
+          <p class="text-ink-muted leading-relaxed mb-6">
+            Temos orgulho de acompanhar clientes fiéis de longa data e de contar com uma equipe talentosa e constantemente elogiada nas avaliações — profissionais dedicadas como <strong class="text-ink">Thalia, Hortência, Mari, Marina, Crys, Long, Alcione e Renata</strong> — que transformam cada visita em um momento leve e renovador.
+          </p>
+
+          <!-- Tag de Equipe -->
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Thalia</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Hortência</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Mari</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Marina</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Crys</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Long</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Alcione</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand-border text-xs font-medium text-brand-dark">Renata</span>
+          </div>
+        </div>
+
+        <!-- Cards de Destaque -->
+        <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="bg-brand-soft border border-brand-border rounded-2xl p-6 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-white border border-brand-border flex items-center justify-center text-brand shrink-0">
+              <i data-lucide="star" class="w-7 h-7 fill-brand"></i>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-ink leading-none">4,6 ★</p>
+              <p class="text-sm text-ink-muted mt-1">Nota média no Google</p>
+            </div>
+          </div>
+
+          <div class="bg-brand-soft border border-brand-border rounded-2xl p-6 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-white border border-brand-border flex items-center justify-center text-brand shrink-0">
+              <i data-lucide="message-square-heart" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-ink leading-none">228</p>
+              <p class="text-sm text-ink-muted mt-1">Avaliações de clientes</p>
+            </div>
+          </div>
+
+          <div class="bg-brand-soft border border-brand-border rounded-2xl p-6 flex items-center gap-5 sm:col-span-2 lg:col-span-1">
+            <div class="w-14 h-14 rounded-2xl bg-white border border-brand-border flex items-center justify-center text-brand shrink-0">
+              <i data-lucide="award" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-ink leading-none">Equipe Especializada</p>
+              <p class="text-sm text-ink-muted mt-1">Unhas, cabelo e sobrancelhas no mesmo lugar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVIÇOS ================= -->
+  <section id="servicos" class="py-20 bg-brand-soft border-y border-brand-border/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Nossos Serviços</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mb-4">
+          Cuidado completo para unhas, cabelo e sobrancelhas
+        </h2>
+        <p class="text-ink-muted">
+          Técnicas delicadas, materiais de qualidade e atendimento personalizado para realçar a sua beleza natural.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-3xl border border-brand-border p-7 soft-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand flex items-center justify-center mb-5">
+            <i data-lucide="flower-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-3">Manicure & Pedicure</h3>
+          <p class="text-sm text-ink-muted leading-relaxed flex-1">
+            Cutilagem cuidadosa, atenção dedicada aos cantinhos e mão leve para garantir conforto e acabamento impecável nas mãos e nos pés.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-3xl border border-brand-border p-7 soft-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand flex items-center justify-center mb-5">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-3">Esmaltação em Gel</h3>
+          <p class="text-sm text-ink-muted leading-relaxed flex-1">
+            Brilho duradouro, execução precisa e ágil para unhas sempre lindas, resistentes e com aparência de recém-feitas por mais tempo.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-3xl border border-brand-border p-7 soft-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand flex items-center justify-center mb-5">
+            <i data-lucide="gem" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-3">Alongamento & Banho de Gel</h3>
+          <p class="text-sm text-ink-muted leading-relaxed flex-1">
+            Alongamento em fibra, banho de gel e manutenção caprichada com naturalidade, resistência e limpeza impecável.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-3xl border border-brand-border p-7 soft-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand flex items-center justify-center mb-5">
+            <i data-lucide="scissors" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-3">Cabelo & Sobrancelhas</h3>
+          <p class="text-sm text-ink-muted leading-relaxed flex-1">
+            Cortes personalizados — incluindo cabelo oriental com dicas de manutenção e secagem — além de design de sobrancelhas delicado.
+          </p>
+        </div>
+      </div>
+
+      <!-- Aviso de agendamento -->
+      <div class="mt-10 bg-white border border-brand-border rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-3xl mx-auto">
+        <div class="flex items-center gap-3 text-sm text-ink">
+          <i data-lucide="calendar-check" class="w-5 h-5 text-brand shrink-0"></i>
+          <span>Para garantir seu horário com a sua profissional favorita, <strong>recomendamos marcar hora</strong> com antecedência.</span>
+        </div>
+        <a
+          href="https://wa.me/5511984011943?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20hor%C3%A1rios%20dispon%C3%ADveis."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 text-sm font-semibold text-brand hover:text-brand-dark whitespace-nowrap"
+        >
+          Consultar horários →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DIFERENCIAIS & COMODIDADES ================= -->
+  <section id="diferenciais" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Diferenciais & Comodidades</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink mb-4">
+          Pensado para o seu conforto do início ao fim
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-brand-border bg-brand-soft/60 hover:bg-brand-soft transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white border border-brand-border text-brand flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">Empresa de Empreendedoras</h3>
+          <p class="text-sm text-ink-muted">Um salão liderado por mulheres, construído com paixão, acolhimento e profissionalismo.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-brand-border bg-brand-soft/60 hover:bg-brand-soft transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white border border-brand-border text-brand flex items-center justify-center mb-4">
+            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">Atendimento Atencioso</h3>
+          <p class="text-sm text-ink-muted">Olhar detalhista, paciência no atendimento e disponibilidade para encaixes quando possível.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-brand-border bg-brand-soft/60 hover:bg-brand-soft transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white border border-brand-border text-brand flex items-center justify-center mb-4">
+            <i data-lucide="accessibility" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">Acessibilidade Completa</h3>
+          <p class="text-sm text-ink-muted">Entrada, banheiro e estacionamento acessíveis para pessoas em cadeira de rodas.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-brand-border bg-brand-soft/60 hover:bg-brand-soft transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white border border-brand-border text-brand flex items-center justify-center mb-4">
+            <i data-lucide="wifi" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">Comodidades no Espaço</h3>
+          <p class="text-sm text-ink-muted">Wi-Fi gratuito para você relaxar durante o atendimento e banheiro de gênero neutro.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-brand-border bg-brand-soft/60 hover:bg-brand-soft transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white border border-brand-border text-brand flex items-center justify-center mb-4">
+            <i data-lucide="credit-card" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">Pagamentos Facilitados</h3>
+          <p class="text-sm text-ink-muted">Aceitamos cartão de crédito, débito e pagamento por aproximação via NFC.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-brand-border bg-brand-soft/60 hover:bg-brand-soft transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white border border-brand-border text-brand flex items-center justify-center mb-4">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-ink mb-2">Localização Privilegiada</h3>
+          <p class="text-sm text-ink-muted">Fácil acesso na Rua Santa Cruz, 226, na Vila Mariana em São Paulo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEPOIMENTOS (CARROSSEL INFINITO) ================= -->
+  <section id="depoimentos" class="py-20 bg-brand-soft border-y border-brand-border/50 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Depoimentos Reais</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink">
+            O que nossas clientes dizem
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-ink-muted bg-white border border-brand-border px-4 py-2 rounded-full">
+          <i data-lucide="pause-circle" class="w-4 h-4 text-brand"></i>
+          <span>Passe o mouse sobre os cards para pausar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Container do Carrossel Contínuo -->
+    <div class="marquee-wrapper py-4">
+      <div id="marquee-track" class="marquee-track">
+        <!-- Os 15 depoimentos serão inseridos e duplicados via JavaScript para loop infinito sem saltos -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCALIZAÇÃO E HORÁRIOS ================= -->
+  <section id="localizacao" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Onde Estamos</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink">
+          Venha nos visitar na Vila Mariana
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Informações -->
+        <div class="lg:col-span-5 bg-brand-soft border border-brand-border rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ink mb-2">Endereço</h3>
+              <p class="text-sm text-ink-muted flex items-start gap-2.5">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand shrink-0 mt-0.5"></i>
+                <span>R. Santa Cruz, 226 - Vila Mariana<br />São Paulo - SP, 04122-000</span>
+              </p>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ink mb-2">Contato</h3>
+              <a href="tel:+5511984011943" class="text-sm font-medium text-ink hover:text-brand flex items-center gap-2.5 transition-colors">
+                <i data-lucide="phone" class="w-5 h-5 text-brand shrink-0"></i>
+                <span>(11) 98401-1943</span>
+              </a>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ink mb-3">Horários</h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex justify-between border-b border-brand-border/60 pb-1.5">
+                  <span class="text-ink-muted">Terça a Sexta</span>
+                  <span class="font-semibold text-ink">09:00 – 18:00</span>
+                </li>
+                <li class="flex justify-between border-b border-brand-border/60 pb-1.5">
+                  <span class="text-ink-muted">Sábado</span>
+                  <span class="font-semibold text-ink">09:00 – 17:00</span>
+                </li>
+                <li class="flex justify-between">
+                  <span class="text-ink-muted">Domingo e Segunda</span>
+                  <span class="font-medium text-brand">Fechado</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-7 mt-7 border-t border-brand-border/60 flex flex-wrap gap-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=R.+Santa+Cruz,+226+-+Vila+Mariana,+S%C3%A3o+Paulo+-+SP,+04122-000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-5 py-3 rounded-full transition-colors"
+            >
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span>Traçar Rotas</span>
+            </a>
+            <a
+              href="https://www.instagram.com/salaosweetnail/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-light text-brand border border-brand-border text-sm font-semibold px-5 py-3 rounded-full transition-colors"
+            >
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mapa Google Maps -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-brand-border soft-shadow min-h-[360px] bg-brand-pearl">
+          <iframe
+            title="Localização Sweet Nail Club"
+            src="https://maps.google.com/maps?q=R.%20Santa%20Cruz,%20226%20-%20Vila%20Mariana,%20S%C3%A3o%20Paulo%20-%20SP,%2004122-000&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[360px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-brand-soft border-t border-brand-border py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif text-2xl font-bold text-brand">
+          Sweet Nail <span class="text-ink font-medium italic">Club</span>
+        </p>
+        <p class="text-xs text-ink-muted mt-1">R. Santa Cruz, 226 - Vila Mariana, São Paulo - SP</p>
+      </div>
+      <p class="text-xs text-ink-muted">
+        © 2026 Sweet Nail Club. Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+  <a
+    href="https://wa.me/5511984011943?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Sweet%20Nail%20Club."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center hover:scale-110 transition-transform"
+  >
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Inicializar ícones Lucide
+    lucide.createIcons();
+
+    // Menu mobile responsivo
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // As 15 avaliações positivas exatas solicitadas
+    const reviews = [
+      {
+        name: "hwang wen",
+        text: "Já faz mais de dois anos que faço minhas unhas na sweet nails. Conheço todas as meninas de lá, e além do atendimento ser impecável, o ambiente super acolhedor e as meninas super simpáticas. Normalmente faço com a Thalia e sempre saio renovada."
+      },
+      {
+        name: "Mayene Santiago",
+        text: "Tive muita sorte de encontrar a Thalia, minha unha não é fácil de fazer e ela conseguiu se adaptar muito rápido ao estilo que eu gosto da cutilagem. Tenho muitos cantinhos e requer paciência no atendimento. Ela como pessoa é sensacional, como profissional é totalmente fora da curva, tem o dom de transformar a unha. A Hortência virou minha favorita para fazer o pé. Ela tem a mão leve e possui ótimo senso de humor. Parabéns a todas!"
+      },
+      {
+        name: "Juliana Rocha",
+        text: "Sempre sou bem atendida, as meninas são super educadas e prestativas, várias vezes já precisei algum serviço em cima da hora por alguma situação excepcional e a equipe esteve disposta a um encaixe. Minha nail designer a Thalia é maravilhosa, super profissional, detalhista e atenciosa, faço minhas unhas já a uns 2 anos com ela e a cada vez que volto o trabalho fica melhor. Recomendo de olhos fechados!"
+      },
+      {
+        name: "Hitomi",
+        text: "Sou cliente da Mari há anos, ela sabe como cortar cabelo de japonês e ainda dá dicas de como manter, secar, etc. Ela já cortou curtos, longos, manda muito bem. Aproveito o corte pra fazer as unhas e sobrancelha. As meninas são ótimas. Indico sempre pras amigas."
+      },
+      {
+        name: "Adriana Pimentel",
+        text: "As meninas todas são ótimas, unhas maravilhosas, mas destaco em especial a Talia que faz uma unha em gel perfeita e super rápida. Amoo"
+      },
+      {
+        name: "doctor enyone now",
+        text: "Minha esposa só faz a unha lá, sempre com a Marina, ela adora ficar falando quanto vale a pena sempre que chega do salão e o que é difícil encontrar quem faça bem feito e ainda seja simpática, então eu pago pra ver minha morena feliz né"
+      },
+      {
+        name: "Luise Uemura",
+        text: "Sou cliente da Thalia há dois anos, realizo esmaltação em gel e o trabalho dela é simplesmente impecável! Recomendo a todos!!"
+      },
+      {
+        name: "Mariana Urrestarazu",
+        text: "Quando morava no bairro, sempre agendava manicure com a Thalia. Super cuidadosa e atenta aos detalhes. As unhas ficam perfeitas!"
+      },
+      {
+        name: "Lua Guerreiro",
+        text: "A Thalia é uma profissional incrível e sempre deixa minhas unhas impecáveis toda vez que faço lá. Recomendo demais"
+      },
+      {
+        name: "Vitória Leopoldina",
+        text: "Super bem atendida pela Crys que fez manutenção do banho de gel e meus pés muito bem. Atenciosa. Preço na média de mercado, paguei $100 na manutenção e ficou lindo e $30 nos pés. Muito caprichosa. Recepção da Renata também muito boa."
+      },
+      {
+        name: "Nicolly Ayumi",
+        text: "Adoro a experiência do salão. Atendimento familiar. Sou cliente há muitos anos."
+      },
+      {
+        name: "Flávia Campos",
+        text: "Ótima localização, lugar agradável! Destaque para a Long que é super atenciosa e faz um trabalho impecável"
+      },
+      {
+        name: "Mariana Horie R. Nissan",
+        text: "Tudo impecável! Amo a minha manicure Thalia!"
+      },
+      {
+        name: "Elizangela Santos",
+        text: "Fui muito bem atendida por todas e quem fez minhas unhas foi a Alcione que é muito simpática e competente!"
+      },
+      {
+        name: "Monica Lopes Silveira",
+        text: "Toda a equipe sensacional..: as meninas são fantásticas..: a Cabelereira Long é incrível"
+      }
+    ];
+
+    // Criar card de depoimento
+    function createReviewCard(review) {
+      const initial = review.name.charAt(0).toUpperCase();
+      return `
+        <article class="w-[310px] sm:w-[360px] shrink-0 bg-white rounded-3xl border border-brand-border p-6 soft-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-brand text-sm mb-3" aria-label="5 estrelas">
+              ★★★★★
+            </div>
+            <p class="text-sm text-ink-muted leading-relaxed">“${review.text}”</p>
+          </div>
+          <div class="flex items-center gap-3 pt-5 mt-5 border-t border-brand-border/50">
+            <div class="w-9 h-9 rounded-full bg-brand-light border border-brand-border text-brand font-bold text-sm flex items-center justify-center shrink-0">
+              ${initial}
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-ink leading-none">${review.name}</p>
+              <p class="text-[11px] text-ink-muted mt-1">Avaliação no Google</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Inserir as 15 avaliações duplicadas para loop infinito suave
+    const track = document.getElementById('marquee-track');
+    const allCardsHtml = [...reviews, ...reviews].map(createReviewCard).join('');
+    track.innerHTML = allCardsHtml;
+  </script>
+</body>
+</html>
